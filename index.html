@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ETERNAL LOOK — AUTUMN COLLECTION</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #e8e8e8;
+      line-height: 1.6;
+    }
+    .serif { font-family: 'Crimson Text', serif; }
+
+    .header {
+      position: fixed;
+      top: 0; width: 100%;
+      padding: 25px 50px;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(184,134,11,0.3);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 28px;
+      color: #b8860b;
+      letter-spacing: 3px;
+    }
+    .nav { display: flex; gap: 30px; }
+    .nav a {
+      color: #e8e8e8;
+      text-decoration: none;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+    .nav a:hover { color: #b8860b; }
+
+    .hero {
+      height: 100vh;
+      background: #0a0a0a;
+      position: relative;
+      margin-top: 80px;
+    }
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+    .hero-title {
+      font-size: 72px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    .hero-subtitle {
+      font-size: 24px;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+    .hero-cta {
+      display: inline-block;
+      padding: 18px 36px;
+      background: #b8860b;
+      color: #0a0a0a;
+      text-decoration: none;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .hero-cta:hover {
+      background: #e8e8e8;
+      transform: translateY(-2px);
+    }
+
+    .homepage {
+      max-width: 1200px;
+      margin: 100px auto;
+      padding: 0 20px;
+    }
+    .homepage-title {
+      font-size: 42px;
+      color: #b8860b;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .homepage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+    .homepage-item {
+      background: #1a1a1a;
+      border: 1px solid rgba(184,134,11,0.2);
+      transition: all 0.3s ease;
+    }
+    .homepage-item:hover {
+      transform: translateY(-5px);
+      border-color: #b8860b;
+    }
+    .homepage-image {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+    .homepage-content {
+      padding: 30px;
+    }
+    .homepage-item-title {
+      font-size: 24px;
+      color: #b8860b;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    .homepage-item-description {
+      font-size: 16px;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+    .cta-button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #b8860b;
+      color: #0a0a0a;
+      text-decoration: none;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    .galleries {
+      max-width: 1200px;
+      margin: 100px auto;
+      padding: 0 20px;
+    }
+    .galleries-title {
+      font-size: 42px;
+      color: #b8860b;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .galleries-subtitle {
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 60px;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    .tabs-container {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 60px;
+      border-bottom: 1px solid rgba(184,134,11,0.3);
+    }
+    .tab {
+      padding: 20px 40px;
+      background: transparent;
+      color: #e8e8e8;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 2px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+    .tab.active, .tab:hover {
+      color: #b8860b;
+      border-bottom: 3px solid #b8860b;
+    }
+
+    .gallery-content {
+      display: none;
+    }
+    .gallery-content.active {
+      display: block;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .gallery-item {
+      background: #1a1a1a;
+      border: 1px solid rgba(184,134,11,0.2);
+    }
+    .gallery-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    .gallery-info {
+      padding: 25px;
+    }
+    .gallery-item-title {
+      font-size: 20px;
+      color: #b8860b;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .gallery-item-description {
+      font-size: 14px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+    .gallery-cta {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid #b8860b;
+      color: #b8860b;
+      text-decoration: none;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .homepage-grid, .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .hero-title { font-size: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo serif">ETERNAL LOOK</div>
+    <nav class="nav">
+      <a href="#homepage">Highlights</a>
+      <a href="#galleries">Galleries</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="CAPA.HERO3.PNG" alt="Autumn Collection" class="hero-image">
+    <div class="hero-content">
+      <h1 class="hero-title serif">AUTUMN COLLECTION</h1>
+      <p class="hero-subtitle serif">Affordable fashion. Understated luxury.</p>
+      <a href="#homepage" class="hero-cta">Explore Collection</a>
+    </div>
+  </section>
+
+  <section id="homepage" class="homepage">
+    <h2 class="homepage-title serif">Editorial Highlights</h2>
+    <div class="homepage-grid">
+      <div class="homepage-item">
+        <img src="007-OUTONO.png" alt="007" class="homepage-image">
+        <div class="homepage-content">
+          <h3 class="homepage-item-title serif">You won't be overlooked. Ever.</h3>
+          <p class="homepage-item-description">A tailored black suit with matching vest and oversized sunglasses delivers sharp authority.
+</p>
+          <a href="https://s.click.aliexpress.com/e/_oB00hI7" class="cta-button">Take control</a>
+        </div>
+      </div>
+
+      <div class="homepage-item">
+        <img src="011-OUTONO.png" alt="011" class="homepage-image">
+        <div class="homepage-content">
+          <h3 class="homepage-item-title serif">Sequins built to dominate.</h3>
+          <p class="homepage-item-description">A gold slit gown that doesn't sparkle — it asserts. Built for spotlight, not approval.</p>
+          <a href="https://s.click.aliexpress.com/e/_omYdVJH" class="cta-button">I'll take it</a>
+        </div>
+      </div>
+
+      <div class="homepage-item">
+        <img src="017-OUTONO.png" alt="017" class="homepage-image">
+        <div class="homepage-content">
+          <h3 class="homepage-item-title serif">Sparkle without apology.</h3>
+          <p class="homepage-item-description">An olive green one-shoulder gown with a long sash delivers architectural movement.</p>
+          <a href="https://s.click.aliexpress.com/e/_oCcYaDH" class="cta-button">Have it</a>
+        </div>
+      </div>
+
+      <div class="homepage-item">
+        <img src="025-OUTONO.png" alt="025" class="homepage-image">
+        <div class="homepage-content">
+          <h3 class="homepage-item-title serif">She's not part of nature. She interrupts it.</h3>
+          <p class="homepage-item-description">A tailored purple pantsuit with silver buttons and black accessories delivers polish with power.</p>
+          <a href="https://s.click.aliexpress.com/e/_onJF4vV" class="cta-button">I choose this one</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galleries" class="galleries">
+    <h2 class="galleries-title serif">Curated Galleries</h2>
+    <p class="galleries-subtitle">Organized by atmosphere and intention</p>
+    
+    <div class="tabs-container">
+      <a href="#tailoring" class="tab active">Tailoring</a>
+      <a href="#sequins" class="tab">Sequins</a>
+      <a href="#volume" class="tab">Volume</a>
+      <a href="#gowns" class="tab">Gowns</a>
+    </div>
+
+    <div id="tailoring" class="gallery-content active">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="004-OUTONO.png" alt="004" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">This cut doesn't ask. It declares.</h4>
+            <p class="gallery-item-description">A textured double-breasted blazer in monochrome delivers sharpness without excess.</p>
+            <a href="https://s.click.aliexpress.com/e/_oo6TqVH" class="gallery-cta">Own it</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="006-OUTONO.png" alt="006" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Structure speaks louder than sparkle.</h4>
+            <p class="gallery-item-description">A tailored brown suit redefines balance with tonal depth and structured ease.</p>
+            <a href="https://s.click.aliexpress.com/e/_oB00hI7" class="gallery-cta">Add to my gallery</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="012-OUTONO.png" alt="012" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Contrast isn't decoration. It's decision.</h4>
+            <p class="gallery-item-description">A black turtleneck paired with wide-legged burgundy trousers delivers urban clarity.</p>
+            <a href="https://s.click.aliexpress.com/e/_oC9eJ4n" class="gallery-cta">Add</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="016-OUTONO.png" alt="016" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Lines follow me. Not the other way around.</h4>
+            <p class="gallery-item-description">A bright pink high-neck gown with long sleeves delivers sculptural clarity.</p>
+            <a href="#" class="gallery-cta">Secure this</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="021-OUTONO.png" alt="021" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">I don't ask. I take space.</h4>
+            <p class="gallery-item-description">A tailored black suit over a white top delivers clarity with restraint.</p>
+            <a href="https://s.click.aliexpress.com/e/_ooE5eMx" class="gallery-cta">Take control</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="024-OUTONO.png" alt="024" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">This silence cuts deeper than sound.</h4>
+            <p class="gallery-item-description">A black lace gown in a forest setting delivers elegance with organic tension.</p>
+            <a href="https://s.click.aliexpress.com/e/_oppBBpd" class="gallery-cta">Own now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sequins" class="gallery-content">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="018-OUTONO.png" alt="018" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Attention follows. Always has.</h4>
+            <p class="gallery-item-description">A deep blue velvet suit with peak lapels delivers precision with softness.</p>
+            <a href="https://s.click.aliexpress.com/e/_oEfTXOj" class="gallery-cta">Bring it home</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="019-OUTONO.png" alt="019" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">I shine with intent.</h4>
+            <p class="gallery-item-description">A silver sequin blazer styled as a dress delivers shimmer with structure.</p>
+            <a href="https://s.click.aliexpress.com/e/_oB2sCRp" class="gallery-cta">I want this one</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="020-OUTONO.png" alt="020" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">This isn't reflection. It's radiation.</h4>
+            <p class="gallery-item-description">Metallic floor-length gown with long sleeves, deep V-neckline, and front slit.</p>
+            <a href="https://s.click.aliexpress.com/e/_oEZjw6X" class="gallery-cta">Add now</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="013-OUTONO.png" alt="013" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">This texture doesn't soften. It expands.</h4>
+            <p class="gallery-item-description">A sculpted sequin gown in deep violet delivers precision and presence.</p>
+            <a href="https://s.click.aliexpress.com/e/_oC8nSIn" class="gallery-cta">Claim it</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="010-OUTONO.png" alt="010" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Already chosen. Not up for debate.</h4>
+            <p class="gallery-item-description">A lime green one-shoulder gown with flowing train delivers architectural drama.</p>
+            <a href="https://s.click.aliexpress.com/e/_onXSjK" class="gallery-cta">Mine now</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="015-OUTONO.png" alt="015" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">I don't walk in. I arrive.</h4>
+            <p class="gallery-item-description">A pale pink gown with draped shoulder detail delivers sculptural elegance.</p>
+            <a href="https://s.click.aliexpress.com/e/_opbY7QF" class="gallery-cta">I'll take it</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="volume" class="gallery-content">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="001-OUTONO.png" alt="001" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Weight isn't a burden. It's presence.</h4>
+            <p class="gallery-item-description">A structured black coat over a soft turtleneck delivers refined contrast.</p>
+            <a href="https://s.click.aliexpress.com/e/_oFXhHMr" class="gallery-cta">I want this</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="005-OUTONO.png" alt="005" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">I don't float. I land.</h4>
+            <p class="gallery-item-description">A cream faux fur coat with bold buttons delivers volume with precision.</p>
+            <a href="https://s.click.aliexpress.com/e/_oDt2zYR" class="gallery-cta">Yes</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="009-OUTONO.png" alt="009" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">I don't hide. I command.</h4>
+            <p class="gallery-item-description">A dark brown oversized coat cinched at the waist delivers sculptural restraint.</p>
+            <a href="https://s.click.aliexpress.com/e/_ooWffGP" class="gallery-cta">Get it</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="014-OUTONO.png" alt="014" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Volume isn't excess. It's statement.</h4>
+            <p class="gallery-item-description">A black off-the-shoulder top with angular sleeves delivers sculptural tension.</p>
+            <a href="https://s.click.aliexpress.com/e/_opLnuoL" class="gallery-cta">Make it yours</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="026-OUTONO.png" alt="026" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Comfort never looked this deliberate.</h4>
+            <p class="gallery-item-description">A dark wrap dress with thigh-high slit delivers seduction with discipline.</p>
+            <a href="https://s.click.aliexpress.com/e/_oCGSFB5" class="gallery-cta">Take this</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="023-OUTONO.png" alt="023" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">No need to reveal. It's already declared.</h4>
+            <p class="gallery-item-description">A dark brown tailored suit in profile delivers softness with structure.</p>
+            <a href="#" class="gallery-cta">Get this look</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gowns" class="gallery-content">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="002-OUTONO.png" alt="002" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Softness, sharpened to seduce.</h4>
+            <p class="gallery-item-description">A mustard floral dress with long sleeves and a bow neckline channels vintage charm.
+</p>
+            <a href="#" class="gallery-cta">Mine</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="008-OUTONO.png" alt="008" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Light belongs to those who wear it.</h4>
+            <p class="gallery-item-description">A ribbed pink top with three-quarter sleeves delivers warmth with restraint.</p>
+            <a href="https://s.click.aliexpress.com/e/_ood2JuP" class="gallery-cta">I choose this</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="027-OUTONO.png" alt="027" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Lightness, worn with intent.</h4>
+            <p class="gallery-item-description">A cream gown with ruffle shoulder delivers refinement without exposure.</p>
+            <a href="https://s.click.aliexpress.com/e/_oCerz5p" class="gallery-cta">Want this</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="028-OUTONO.png" alt="028" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">I don't fade. I glow.</h4>
+            <p class="gallery-item-description">A navy dress with white florals and flared skirt delivers softness with structure.</p>
+            <a href="https://s.click.aliexpress.com/e/_opPj49z" class="gallery-cta">Mine already</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="022-OUTONO.png" alt="022" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">Drama belongs to the one who wears it.</h4>
+            <p class="gallery-item-description">A sleeveless black dress with white floral pattern delivers contrast with clarity.E</p>
+            <a href="https://s.click.aliexpress.com/e/_oCspEER" class="gallery-cta">I'll wear this</a>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="029-OUTONO.png" alt="029" class="gallery-image">
+          <div class="gallery-info">
+            <h4 class="gallery-item-title serif">She doesn't expose. She edits.</h4>
+            <p class="gallery-item-description">An elegant gown that commands attention with refined presence and authority.</p>
+            <a href="#" class="gallery-cta">Get it now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabs = document.querySelectorAll('.tab');
+      const contents = document.querySelectorAll('.gallery-content');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function(e) {
+          e.preventDefault();
+          tabs.forEach(t => t.classList.remove('active'));
+          contents.forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          const targetId = this.getAttribute('href').substring(1);
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
